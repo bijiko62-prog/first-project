@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tsikolia - Accessories</title>
+    <link rel="stylesheet" href="./aqsesuarebi.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <a href="./home.html" class="logo">
+                <img src="./untitled folder/TSIKOLIA_GEORGIA_black.gif" alt="photo">
+            </a>
+            <div class="header-icons">
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-solid fa-bag-shopping"></i>
+                <i class="fa-solid fa-bars burger-menu" id="burger-btn"></i>
+            </div>
+        </div>
+
+        <nav class="main-nav" id="nav-menu">
+            <ul>
+                <li><a href="./oqro.html">ᲝᲥᲠო</a></li>
+                <li><a href="./suprivel.html">SUPIRVELI</a></li>
+                <li><a href="./saatebi.html">ᲡᲐᲐᲗᲔᲑᲘ</a></li>
+                <li><a href="./satvale.html">ᲡᲐᲗᲕᲐᲚᲔ</a></li>
+                <li><a href="./samkaulebi.html">სამკაულები</a></li>
+                <li><a href="./aqsesuarebi.html">აქსესუარები</a></li>
+                <li><a href="./qamari.html">ქამრები</a></li>
+                <li><a href="./suveniri.html">სუვენირები</a></li>
+                <li><a href="./sunamo.html">სუნამო</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="banner-img">
+        <img src="./untitled folder/aqsesuarebi.jpg" alt="banner">
+    </div>
+           
+    <section class="products-container">
+        <div class="product-card">
+            <img src="./untitled folder/chanta.jpg" alt="photo">
+            <p class="name">ჩანთა</p>
+            <p class="price">547.00 ₾</p>
+        </div>
+        <div class="product-card">
+            <img src="./untitled folder/chanta.jpg" alt="photo">
+            <p class="name">ჩანთა</p>
+            <p class="price">547.00 ₾</p>
+        </div>
+        </section>
+
+    <footer class="main-footer">
+        <div class="footer-section">
+            <div class="socials">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook"></i>
+            </div>
+            <p>© ყველა უფლება დაცულია.</p>
+        </div>
+
+        <div class="footer-section">
+            <h2>INFORMATION</h2>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        burgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

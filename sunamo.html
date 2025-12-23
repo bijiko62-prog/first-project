@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tsikolia - სუნამო</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            flex-wrap: wrap;
+        }
+
+        .header img {
+            width: 200px;
+            height: auto;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header-icons i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Navigation */
+        .header1 {
+            width: 100%;
+            background-color: black;
+            position: relative;
+        }
+
+        .burger-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: skyblue;
+            font-size: 28px;
+            padding: 15px 20px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            list-style: none;
+            padding: 15px 20px;
+        }
+
+        nav ul li a {
+            color: skyblue;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: white;
+            border-bottom: 1px solid yellow;
+        }
+
+        /* Banner Image */
+        .img {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .img img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* Products Section */
+        section {
+            padding: 50px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: black;
+            margin: 5px 0;
+        }
+
+        .card p:last-child {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #373435;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .instagram {
+            font-size: 25px;
+        }
+
+        .instagram i {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .instagram p {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .footer-section h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: skyblue;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header img {
+                width: 150px;
+            }
+
+            .header-icons i {
+                font-size: 20px;
+            }
+
+            .burger-menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid #333;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 15px;
+                font-size: 16px;
+            }
+
+            section {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+                padding: 30px 15px;
+            }
+
+            .card img {
+                height: 220px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header img {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header">
+            <a href="./home.html">
+                <img src="./untitled folder/TSIKOLIA_GEORGIA_black.gif" alt="Tsikolia Logo">
+            </a>
+            <div class="header-icons">
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+        </div>
+
+        <div class="header1">
+            <button class="burger-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="./oqro.html">ოქრო</a></li>
+                    <li><a href="./suprivel.html">SUPIRVELI</a></li>
+                    <li><a href="./saatebi.html">ᲡᲐᲐᲗᲔᲑᲘ</a></li>
+                    <li><a href="./satvale.html">ᲡᲐᲗᲕᲐᲚᲔ</a></li>
+                    <li><a href="./samkaulebi.html">სამკაულები</a></li>
+                    <li><a href="./aqsesuarebi.html">აქსესუარები</a></li>
+                    <li><a href="./qamari.html">ქამრები</a></li>
+                    <li><a href="./suveniri.html">სუვენირები</a></li>
+                    <li><a href="./sunamo.html">სუნამო</a></li>
+                    <li><a href="./shenaxva.html">საათების შესანახი ყუთი</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="img">
+        <img src="./untitled folder/sunamo.jpg" alt="სუნამო">
+    </div>
+
+    <section>
+        <div class="card">
+            <img src="https://tsikolia.com/preview/8/4/84f545ad_277009260.jpg" alt="Chrono For Her 50ml">
+            <p>Chrono For Her 50ml</p>
+            <p>270.00 ₾</p>
+        </div>
+
+        <div class="card">
+            <img src="https://tsikolia.com/preview/6/c/6cec7626_436895097.jpg" alt="Chrono For Her 100ml">
+            <p>Chrono For Her 100ml</p>
+            <p>390.00 ₾</p>
+        </div>
+
+        <div class="card">
+            <img src="https://tsikolia.com/preview/4/1/416648a9_1029798094.jpg" alt="Chrono For Him 50ml">
+            <p>Chrono For Him 50ml</p>
+            <p>270.00 ₾</p>
+        </div>
+
+        <div class="card">
+            <img src="https://tsikolia.com/preview/f/c/fc5955fb_519236738.jpg" alt="Chrono For Him 100ml">
+            <p>Chrono For Him 100ml</p>
+            <p>390.00 ₾</p>
+        </div>
+
+        <div class="card">
+            <img src="https://tsikolia.com/preview/1/e/1e6a9bb8_2098068628.jpg" alt="GOLD">
+            <p>GOLD</p>
+            <p>549.00 ₾</p>
+        </div>
+
+        <div class="card">
+            <img src="https://tsikolia.com/preview/7/1/7153b015_1903083954.jpg" alt="SILVER">
+            <p>SILVER</p>
+            <p>549.00 ₾</p>
+        </div>
+
+        <div class="card">
+            <img src="https://tsikolia.com/preview/3/f/3f4a93df_514954879.jpg" alt="COPPER">
+            <p>COPPER</p>
+            <p>549.00 ₾</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="instagram">
+                <div>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                </div>
+                <p>© ყველა უფლება დაცულია. ყველა გამოყენებული მასალა ეკუთვნის "ციკოლია"-ს (შპს. იუნიქი)</p>
+            </div>
+
+            <div class="footer-section">
+                <h2>INFORMATION</h2>
+                <ul>
+                    <li><a href="">Home</a></li>
+                    <li><a href="">About Us</a></li>
+                    <li><a href="">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h2>ADDITIONAL</h2>
+                <ul>
+                    <li><a href="">FAQ</a></li>
+                    <li><a href="">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <ul>
+                    <li><a href="">TSIKOLIA.COM</a></li>
+                    <li><a href="">Design House Of Georgia</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const burgerIcon = document.querySelector('.burger-menu i');
+            
+            navMenu.classList.toggle('active');
+            
+            if (navMenu.classList.contains('active')) {
+                burgerIcon.classList.remove('fa-bars');
+                burgerIcon.classList.add('fa-times');
+            } else {
+                burgerIcon.classList.remove('fa-times');
+                burgerIcon.classList.add('fa-bars');
+            }
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const burgerMenu = document.querySelector('.burger-menu');
+            
+            if (!event.target.closest('.header1') && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                document.querySelector('.burger-menu i').classList.remove('fa-times');
+                document.querySelector('.burger-menu i').classList.add('fa-bars');
+            }
+        });
+    </script>
+</body>
+</html>

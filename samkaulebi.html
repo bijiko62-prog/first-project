@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tsikolia Georgia - სამკაულები</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @font-face{
+            font-family: "PlaywriteNO-ExtraLight";
+            src: url("PlaywriteNO-ExtraLight");
+        }
+        @font-face{
+            font-family:"PlaywriteNO-Light";
+            src: url("PlaywriteNO-Light");
+        }
+        @font-face{
+            font-family: "PlaywriteNO-Regular";
+            src: url("PlaywriteNO-Regular");
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        /* Header Top */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            position: relative;
+        }
+
+        .header a {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .header img {
+            width: 300px;
+            height: 150px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Burger Menu */
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+            position: absolute;
+            left: 20px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background-color: black;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Navigation */
+        .header1 {
+            width: 100%;
+            background-color: black;
+            font-size: 20px;
+            padding: 15px 0;
+        }
+
+        .header1 nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 80px;
+            max-width: 100%;
+            list-style: none;
+        }
+
+        .header1 nav ul li a {
+            color: skyblue;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .header1 nav ul li a:hover {
+            color: white;
+            border-bottom: 1px solid yellow;
+            animation: animation 1.3s;
+        }
+
+        @keyframes animation {
+            0% {
+                clip-path: inset(0 100% 0 0);
+            }
+            100% {
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        /* Hero Image */
+        .img {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .img img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Products Section */
+        section {
+            display: grid;
+            grid-template-columns: repeat(4, 260px);
+            gap: 40px;
+            justify-content: center;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+
+        section > div {
+            text-align: center;
+            border: 1px solid black;
+            padding: 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        section > div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        section > div > div {
+            width: 100%;
+        }
+
+        section img {
+            width: 260px;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        section p {
+            font-size: 16px;
+            color: black;
+            margin: 10px 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #373435;
+            width: 100%;
+            padding: 60px 40px;
+            margin-top: 100px;
+            position: relative;
+        }
+
+        .footer-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .instagram {
+            font-size: 25px;
+        }
+
+        .instagram i {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .instagram p {
+            color: white;
+            font-family: "PlaywriteNO-ExtraLight", Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        footer .card1,
+        footer .card2,
+        footer .card3 {
+            position: relative;
+        }
+
+        footer h2 {
+            color: white;
+            font-family: "PlaywriteNO-ExtraLight", Arial, Helvetica, sans-serif;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        footer ul li a {
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        footer ul li a:hover {
+            color: skyblue;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1400px) {
+            section {
+                grid-template-columns: repeat(4, 1fr);
+                padding: 50px 30px;
+            }
+
+            section img {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 260/280;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .header1 nav ul {
+                gap: 40px;
+                font-size: 16px;
+            }
+
+            section {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+
+            .footer-wrapper {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .burger {
+                display: flex;
+            }
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .header a {
+                justify-content: flex-start;
+                margin-left: 50px;
+            }
+
+            .header img {
+                width: 180px;
+                height: auto;
+            }
+
+            .header-right {
+                gap: 15px;
+            }
+
+            .header i {
+                font-size: 20px;
+            }
+
+            .header1 {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: rgba(0, 0, 0, 0.97);
+                z-index: 1000;
+                transition: 0.4s;
+                padding-top: 80px;
+            }
+
+            .header1.active {
+                left: 0;
+            }
+
+            .header1 nav ul {
+                flex-direction: column;
+                gap: 30px;
+                padding: 20px;
+            }
+
+            .header1 nav ul li {
+                text-align: center;
+            }
+
+            .header1 nav ul li a {
+                font-size: 18px;
+                display: block;
+                padding: 10px;
+            }
+
+            section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                padding: 30px 20px;
+                margin-top: 30px;
+            }
+
+            .footer-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            footer {
+                padding: 40px 20px;
+                margin-top: 50px;
+            }
+
+            .instagram {
+                text-align: center;
+            }
+
+            footer .card1,
+            footer .card2,
+            footer .card3 {
+                text-align: center;
+            }
+
+            footer ul {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header a {
+                margin-left: 40px;
+            }
+
+            .header img {
+                width: 140px;
+            }
+
+            .header-right {
+                gap: 10px;
+            }
+
+            .header i {
+                font-size: 18px;
+            }
+
+            .header1 {
+                width: 80%;
+            }
+
+            section {
+                grid-template-columns: 1fr;
+                padding: 20px 15px;
+            }
+
+            footer {
+                padding: 30px 15px;
+            }
+
+            .instagram p {
+                font-size: 12px;
+            }
+
+            footer h2 {
+                font-size: 18px;
+            }
+
+            footer ul li a {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header">
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <a href="./home.html">
+                <img src="./untitled folder/TSIKOLIA_GEORGIA_black.gif" alt="photo">
+            </a>
+            <div class="header-right">
+                <i id="id" class="fa-regular fa-user"></i>
+                <i class="fa-regular fa-bag-shopping"></i>
+            </div>
+        </div>
+
+        <div class="header1" id="nav">
+            <nav>
+                <ul>
+                    <li><a href="./oqro.html">ᲝᲥᲠო</a></li>
+                    <li><a href="./suprivel.html">SUPIRVELI</a></li>
+                    <li><a href="./saatebi.html">ᲡᲐᲐᲗᲔᲑᲘ</a></li>
+                    <li><a href="./satvale.html">ᲡᲐᲗᲕᲐᲚᲔ</a></li>
+                    <li><a href="./samkaulebi.html">სამკაულები</a></li>
+                    <li><a href="./aqsesuarebi.html">აქსესუარები</a></li>
+                    <li><a href="./qamari.html">ქამრები</a></li>
+                    <li><a href="./suveniri.html">სუვენირები</a></li>
+                    <li><a href="./sunamo.html">სუნამო</a></li>
+                    <li><a href="./shenaxva.html">საათების შესანახი ყუთი</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="img">
+        <img src="./untitled folder/samkaulebi.jpg" alt="photo">
+    </div>
+
+    <section>
+        <div class="card">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card2">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card3">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card4">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card5">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card6">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card7">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card8">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card9">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card10">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card11">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+
+        <div class="card12">
+            <div>
+                <img src="./untitled folder/bejedi.jpg" alt="photo">
+                <p>Kolkhi's</p>
+                <p>649.00</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-wrapper">
+            <div class="instagram">
+                <div>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                </div>
+                <p>© ყველა უფლება დაცულია.ყველა გამოყენებული მასალა ეკუთვნის "ციკოლია"-ს (შპს. იუნიქი)</p>
+            </div>
+
+            <div class="card1">
+                <h2>INFORMATION</h2>
+                <nav>
+                    <ul>
+                        <li><a href="">Home</a></li>
+                        <li><a href="">About Us</a></li>
+                        <li><a href="">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="card2">
+                <h2>ADDITIONAL</h2>
+                <nav>
+                    <ul>
+                        <li><a href="">Faq</a></li>
+                        <li><a href="">Terms & Conditions</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="card3">
+                <nav>
+                    <ul>
+                        <li><a href="">TSIKOLIA.COM</a></li>
+                        <li><a href="">Design House Of Georgia</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('.header1 nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                nav.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!nav.contains(e.target) && !burger.contains(e.target)) {
+                burger.classList.remove('active');
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+.logo img {
+    width: 200px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 22px;
+}
+
+.burger-menu {
+    display: none; 
+    cursor: pointer;
+}
+
+.main-nav {
+    background-color: black;
+    padding: 15px 0;
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: skyblue;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.main-nav a:hover {
+    color: white;
+}
+
+.banner-img img {
+    width: 100%;
+    display: block;
+}
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px;
+    padding: 50px 5%;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+}
+
+/* ფუტერი */
+.main-footer {
+    background-color: #373435;
+    color: white;
+    padding: 40px 5%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-section ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    line-height: 2;
+}
+
+/* --- RESPONSIVE (მობილურისთვის) --- */
+
+@media (max-width: 1024px) {
+    .products-container {
+        grid-template-columns: repeat(2, 1fr); /* პლანშეტზე 2 ცალი */
+    }
+}
+
+@media (max-width: 768px) {
+    .burger-menu {
+        display: block; /* მობილურზე გამოჩნდეს ბურგერი */
+    }
+
+    .main-nav {
+        display: none; /* თავიდან დამალულია */
+        width: 100%;
+    }
+
+    .main-nav.active {
+        display: block; /* ღილაკზე დაჭერისას გამოჩნდება */
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .products-container {
+        grid-template-columns: 1fr; /* ტელეფონზე 1 ცალი */
+    }
+
+    .header-top {
+        flex-direction: row;
+    }
+
+    .logo img {
+        width: 150px;
+    }
+}

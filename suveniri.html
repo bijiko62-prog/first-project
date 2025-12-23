@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tsikolia - სუვენირები</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Georgian', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Header Styles */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    flex-wrap: wrap;
+}
+
+.logo img {
+    width: 200px;
+    height: auto;
+}
+
+.header-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 24px;
+}
+
+.header-icons i {
+    cursor: pointer;
+}
+
+/* Navigation Styles */
+.main-nav {
+    background-color: #000;
+    position: relative;
+}
+
+.burger-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 15px 40px;
+    cursor: pointer;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding: 15px 20px;
+}
+
+.nav-menu li a {
+    color: skyblue;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu li a:hover {
+    color: white;
+    border-bottom: 1px solid yellow;
+}
+
+/* Products Section */
+.products-section {
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-card {
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card img:hover {
+    transform: scale(1.05);
+}
+
+.product-card p {
+    margin: 15px 0 5px;
+    font-size: 16px;
+}
+
+.product-card .price {
+    font-weight: bold;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #373435;
+    color: white;
+    padding: 60px 40px 30px;
+    margin-top: 80px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-section h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 15px;
+}
+
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: skyblue;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.copyright {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .top-header {
+        padding: 15px 20px;
+    }
+    
+    .logo img {
+        width: 150px;
+    }
+    
+    .header-icons {
+        font-size: 20px;
+        gap: 15px;
+    }
+    
+    .burger-menu {
+        display: block;
+    }
+    
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+    }
+    
+    .nav-menu.active {
+        display: flex;
+    }
+    
+    .nav-menu li {
+        border-bottom: 1px solid #333;
+    }
+    
+    .nav-menu li a {
+        display: block;
+        padding: 15px 40px;
+        font-size: 16px;
+    }
+    
+    .products-section {
+        padding: 40px 20px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    footer {
+        padding: 40px 20px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .header-icons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .product-card img {
+        height: 250px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="top-header">
+        <div class="logo">
+            <a href="./home.html">
+                <img src="./untitled folder/TSIKOLIA_GEORGIA_black.gif" alt="Tsikolia Logo">
+            </a>
+        </div>
+        <div class="header-icons">
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+    </div>
+    
+    <nav class="main-nav">
+        <button class="burger-menu" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="./oqro.html">ოქრო</a></li>
+            <li><a href="./suprivel.html">SUPIRVELI</a></li>
+            <li><a href="./saatebi.html">საათები</a></li>
+            <li><a href="./satvale.html">სათვალე</a></li>
+            <li><a href="./samkaulebi.html">სამკაულები</a></li>
+            <li><a href="./aqsesuarebi.html">აქსესუარები</a></li>
+            <li><a href="./qamari.html">ქამრები</a></li>
+            <li><a href="./suveniri.html">სუვენირები</a></li>
+            <li><a href="./sunamo.html">სუნამო</a></li>
+            <li><a href="./shenaxva.html">საათების შესანახი ყუთი</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="products-section">
+    <div class="product-card">
+        <img src="https://tsikolia.com/preview/6/2/627dfbed_2115134610.jpg" alt="ქვევრი მანქანა">
+        <p>ქვევრი მანქანა</p>
+        <p class="price">420.00 ₾</p>
+    </div>
+    
+    <div class="product-card">
+        <img src="https://tsikolia.com/preview/b/3/b325f4c9_507353396.jpg" alt="ქვევრი თვითმფრინავი">
+        <p>ქვევრი თვითმფრინავი</p>
+        <p class="price">385.00 ₾</p>
+    </div>
+    
+    <div class="product-card">
+        <img src="https://tsikolia.com/preview/5/9/59af27da_1018716581.jpg" alt="ქვევრი რაკეტა">
+        <p>ქვევრი რაკეტა</p>
+        <p class="price">345.00 ₾</p>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <div class="social-icons">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook"></i>
+            </div>
+            <div class="copyright">
+                <p>© ყველა უფლება დაცულია. ყველა გამოყენებული მასალა ეკუთვნის "ციკოლია"-ს (შპს. იუნიქი)</p>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h2>INFORMATION</h2>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">About Us</a></li>
+                <li><a href="">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h2>ADDITIONAL</h2>
+            <ul>
+                <li><a href="">FAQ</a></li>
+                <li><a href="">Terms & Conditions</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <ul>
+                <li><a href="">TSIKOLIA.COM</a></li>
+                <li><a href="">Design House Of Georgia</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const navMenu = document.getElementById('navMenu');
+    navMenu.classList.toggle('active');
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    const navMenu = document.getElementById('navMenu');
+    const burgerMenu = document.querySelector('.burger-menu');
+    
+    if (!navMenu.contains(event.target) && !burgerMenu.contains(event.target)) {
+        navMenu.classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

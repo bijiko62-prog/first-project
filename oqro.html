@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSIKOLIA - რესპონსივი</title>
+    <link rel="stylesheet" href="./oqro.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+</head>
+<body>
+    <header>
+        <div class="header">
+            <div class="mmg">
+                      <a href="./home.html">
+                <img class="imagetoko" src="./untitled folder/TSIKOLIA_GEORGIA_mobile_blue.gif" alt="photo">
+            </a>
+            </div>
+            <div class="mmg2">
+            <a href="./home.html">
+                <img src="./untitled folder/TSIKOLIA_GEORGIA_black.gif" alt="TSIKOLIA Logo">
+
+            </a>
+            </div>
+     </div>
+   
+            <div class="header-icons">
+                <div class="burger-menu" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div >
+                <div class="id">
+                <i class="fa-regular fa-user"></i>
+                <i class="fa-regular fa-bag-shopping"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="header1">
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="./oqro.html">ოქრო</a></li>
+                    <li><a href="./suprivel.html">SUPIRVELI</a></li>
+                    <li><a href="./saatebi.html">ᲡᲐᲐᲗᲔᲑᲘ</a></li>
+                    <li><a href="./satvale.html">ᲡᲐᲗᲕᲐᲚᲔ</a></li>
+                    <li><a href="./samkaulebi.html">სამკაულები</a></li>
+                    <li><a href="./aqsesuarebi.html">აქსესუარები</a></li>
+                    <li><a href="./qamari.html">ქამრები</a></li>
+                    <li><a href="./suveniri.html">სუვენირები</a></li>
+                    <li><a href="./sunamo.html">სუნამო</a></li>
+                    <li><a href="./shenaxva.html">საათების შესანახი ყუთი</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section>
+        <div class="card">
+            <div>
+                <img src="./untitled folder/oqro.jpg" alt="ოქროს ბეჭედი">
+                <p>ოქროს ბეჭედი</p>
+                <p>3500.00 ₾</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <img src="./untitled folder/oqro.jpg" alt="ოქროს ბეჭედი">
+                <p>ოქროს ბეჭედი</p>
+                <p>3500.00 ₾</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <img src="./untitled folder/oqro.jpg" alt="ოქროს ბეჭედი">
+                <p>ოქროს ბეჭედი</p>
+                <p>3500.00 ₾</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <img src="./untitled folder/oqro.jpg" alt="ოქროს ბეჭედი">
+                <p>ოქროს ბეჭედი</p>
+                <p>3500.00 ₾</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <img src="./untitled folder/oqro.jpg" alt="ოქროს ბეჭედი">
+                <p>ოქროს ბეჭედი</p>
+                <p>3500.00 ₾</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="instagram">
+                <div>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                </div>
+                <p>© ყველა უფლება დაცულია. ყველა გამოყენებული მასალა ეკუთვნის "ციკოლია"-ს (შპს. იუნიქი)</p>
+            </div>
+
+            <div class="footer-section">
+                <h2>INFORMATION</h2>
+                <nav>
+                    <ul>
+                        <li><a href="">Home</a></li>
+                        <li><a href="">About Us</a></li>
+                        <li><a href="">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-section">
+                <h2>ADDITIONAL</h2>
+                <nav>
+                    <ul>
+                        <li><a href="">Faq</a></li>
+                        <li><a href="">Terms & Conditions</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-section">
+                <nav>
+                    <ul>
+                        <li><a href="">TSIKOLIA.COM</a></li>
+                        <li><a href="">Design House Of Georgia</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            const burger = document.querySelector('.burger-menu');
+            nav.classList.toggle('active');
+            burger.classList.toggle('active');
+        }
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.header1 nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('mainNav');
+                const burger = document.querySelector('.burger-menu');
+                nav.classList.remove('active');
+                burger.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
